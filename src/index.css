@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* 1. Define our Theme Variables */
+@theme{
+    /* We define these for use in our HTML components */
+  --color-brand-primary: var(--primary);
+  --color-brand-secondary: var(--secondary);
+  --color-app-bg: var(--bg-color);
+  --color-app-text: var(--text-color);
+  --color-card-bg: var(--card-color);
+  --radius-button: 0.75rem;
+}
+
+/* 2. Light Mode Colors */
+:root{
+   --primary: #4f46e5;    /* Indigo 600 */
+  --secondary: #10b981;  /* Emerald 500 */
+  --bg-color: #f8fafc;   /* Slate 50 */
+  --text-color: #0f172a; /* Slate 900 */
+  --card-color: #ffffff; /* White */
+}
+
+/* 3. Dark Mode Colors (Automatically applied when class 'dark' is on <html>) */
+.dark {
+  --primary: #818cf8;    /* Indigo 400 */
+  --secondary: #34d399;  /* Emerald 400 */
+  --bg-color: #020617;   /* Slate 950 */
+  --text-color: #f1f5f9; /* Slate 100 */
+  --card-color: #1e293b; /* Slate 800 */
+}
+
+@layer base{
+  body{
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    @apply antialiased transition-colors duration-300;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
